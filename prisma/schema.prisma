@@ -32,7 +32,9 @@ model User {
   emailVerifiedAt DateTime? @map("email_verified_at")
   passwordHash    String    @map("password_hash")
   role            Role      @default(customer)
-  totpSecretEnc   String?   @map("totp_secret_enc") // encrypted at rest by the app
+  totpSecretEnc   String?   @map("totp_secret_enc") // AES-256-GCM, key outside the database
+  totpEnabledAt   DateTime? @map("totp_enabled_at")
+  passwordChangedAt DateTime @default(now()) @map("password_changed_at")
   createdAt       DateTime  @default(now()) @map("created_at")
   updatedAt       DateTime  @updatedAt @map("updated_at")
 
@@ -172,9 +174,11 @@ model AuditLog {
   action    String
   target    String?
   ip        String?
+  detail    Json?
   createdAt DateTime @default(now()) @map("created_at")
 
   @@index([actorId, createdAt])
+  @@index([action, createdAt])
   @@map("audit_log")
 }
 
