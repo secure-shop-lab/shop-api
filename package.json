@@ -15,6 +15,8 @@
     "lint": "prisma generate && tsc --noEmit -p tsconfig.json",
     "pretest": "prisma generate && rm -rf .test-build && tsc -p tsconfig.json",
     "test": "node --test --test-reporter=spec \".test-build/**/*.spec.js\"",
+    "pretest:integration": "npm run pretest",
+    "test:integration": "node --test --test-reporter=spec --test-concurrency=1 \".test-build/**/*.itest.js\"",
     "db:migrate:dev": "prisma migrate dev",
     "db:migrate:deploy": "prisma migrate deploy",
     "db:seed": "node dist/seed.js"

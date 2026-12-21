@@ -41,7 +41,17 @@ describe('shop-api (e2e)', () => {
   before(async () => {
     const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
       .overrideProvider(ENV)
-      .useValue({ NODE_ENV: 'test', PORT: 0, DATABASE_URL: 'postgresql://x', REDIS_URL: 'redis://x' })
+      .useValue({
+        NODE_ENV: 'test',
+        PORT: 0,
+        DATABASE_URL: 'postgresql://x',
+        REDIS_URL: 'redis://x',
+        APP_ORIGIN: 'http://shop.test',
+        PASSWORD_PEPPER: 'x'.repeat(32),
+        TOTP_ENC_KEY: Buffer.alloc(32).toString('base64'),
+        SMTP_URL: 'smtp://unused:25',
+        MAIL_FROM: 'test@shop.test',
+      })
       .overrideProvider(PrismaService)
       .useValue(prisma)
       .overrideProvider(REDIS)
